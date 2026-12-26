@@ -119,6 +119,35 @@
     box.hidden = false; run();
   });
 
+  // ---- Trang hướng dẫn: chép lệnh, lọc, mở đúng mục theo địa chỉ
+  var toast = document.querySelector("[data-chep-xong]"), hide;
+  $("[data-chep]").forEach(function (b) {
+    b.title = "Bấm để chép";
+    b.addEventListener("click", function () {
+      copy(b.dataset.chep).then(function () { return "Đã chép " + b.dataset.chep; }, function () { return "Không chép được, hãy gõ tay: " + b.dataset.chep; }).then(function (t) {
+        toast.textContent = t; toast.classList.add("hien"); b.classList.add("xong");
+        clearTimeout(hide); hide = setTimeout(function () { toast.classList.remove("hien"); $(".lenh.xong").forEach(function (x) { x.classList.remove("xong"); }); }, 1800);
+      });
+    });
+  });
+  $("[data-loc-hd]").forEach(function (box) {
+    var ds = $(".hd"), q = box.querySelector("input"), btns = $("button", box), cur = "", none = box.querySelector("[role=status]");
+    var fold = function (s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d"); };
+    var text = ds.map(function (d) { return fold(d.textContent); });
+    function run() {
+      var k = fold(q.value.trim()), n = 0;
+      ds.forEach(function (d, i) { var ok = (!cur || d.dataset.nhom.split(" ").indexOf(cur) >= 0) && text[i].indexOf(k) >= 0; d.hidden = !ok; if (ok) n++; });
+      none.textContent = n ? n + " hướng dẫn" : "Không có hướng dẫn nào khớp. Thử từ khác hoặc chọn Tất cả.";
+    }
+    q.addEventListener("input", run);
+    btns.forEach(function (b) { b.addEventListener("click", function () { cur = b.dataset.nhom; btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); run(); }); });
+    box.hidden = false; run();
+    var go = function () { var d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.classList.contains("hd")) { d.open = true; d.scrollIntoView({ behavior: "instant" }); } };
+    addEventListener("hashchange", go); go();
+    if (document.readyState !== "complete") addEventListener("load", go);
+    if (document.fonts) document.fonts.ready.then(go);
+  });
+
   // ---- Máy tính tỉ lệ Hồ Phù Phép
   $("[data-ho]").forEach(function (box) {
     var B = JSON.parse(box.dataset.ho), out = box.querySelector("[data-kq]");
