@@ -4,6 +4,9 @@ window.ELDEN = {
   // Địa chỉ người chơi nhập vào Minecraft, ví dụ "play.tenmien.vn"
   diaChi: "",
 
+  // Cổng cho người chơi Bedrock (điện thoại)
+  congBedrock: "19132",
+
   // Link trailer YouTube, ví dụ "https://youtu.be/xxxxxxxxxxx"
   trailer: "",
 

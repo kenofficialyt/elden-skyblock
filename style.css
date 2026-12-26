@@ -97,9 +97,9 @@ section{padding-block:clamp(3rem,7vw,5.5rem)}
 .doi h2{font-size:clamp(2.2rem,4vw,3.1rem)}
 
 /* vào server */
-.vao{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4.5rem)}
+.vao{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,3vw,3rem)}
 .vao h3{margin-top:0;font-size:1.6rem;color:var(--nang)}
-.vao>div+div{border-left:1px solid var(--vien);padding-left:clamp(1.5rem,5vw,4.5rem)}
+.vao>div+div{border-left:1px solid var(--vien);padding-left:clamp(1.5rem,3vw,3rem)}
 
 /* các bước */
 .buoc{list-style:none;padding:0;counter-reset:b;margin-top:2rem}

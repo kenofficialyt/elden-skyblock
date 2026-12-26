@@ -19,6 +19,7 @@
     });
   });
   $("[data-dia-chi-chu]").forEach(function (e) { if (addr) e.textContent = addr; });
+  $("[data-cong]").forEach(function (e) { if (C.congBedrock) e.textContent = C.congBedrock; });
   function copy(t) {
     return navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject();
   }
