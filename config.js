@@ -24,6 +24,10 @@ window.ELDEN = {
     suKienPhut: 10,           // kéo dài 10 phút
     boss: ["12:30", "16:30", "20:30", "22:30"],
     bossPhut: 10,
+    congHub: ["11:30", "18:30", "21:30"],
+    congHubPhut: 15,          // lâu nhất, thường xong sớm hơn
+    doanHang: ["11:00", "15:00", "19:00", "21:00"],
+    doanHangPhut: 15,
     thuongNhanTu: "2026-12-26T20:00:00+07:00",
     thuongNhanMoiNgay: 3,
     thuongNhanPhut: 60

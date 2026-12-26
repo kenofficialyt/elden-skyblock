@@ -62,9 +62,10 @@ section{padding-block:clamp(3rem,7vw,5.5rem)}
 
 /* bảng giờ */
 .gio{padding-block:0 2.5rem;text-align:center}
-.gio dl{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border-block:1px solid rgb(238 184 79/.45);outline:1px solid rgb(238 184 79/.16);outline-offset:5px}
-.gio dl>div{padding:1.2rem 1.6rem}
-.gio dl>div+div{border-left:1px solid var(--vien)}
+.gio dl{display:grid;grid-template-columns:repeat(6,1fr);margin:0;border-block:1px solid rgb(238 184 79/.45);outline:1px solid rgb(238 184 79/.16);outline-offset:5px}
+.gio dl>div{padding:1.2rem 1.6rem;grid-column:span 2;border-left:1px solid var(--vien)}
+.gio dl>div:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--vien)}
+.gio dl>div:is(:first-child,:nth-child(4)){border-left:0}
 .gio dt{font-weight:700}
 .gio dd{margin:0}
 .gio [data-con]{font-size:1.45rem;font-weight:700;color:var(--vang);font-variant-numeric:lining-nums tabular-nums;line-height:1.35}
@@ -170,8 +171,8 @@ footer p{margin:0;max-width:75ch}
   header nav a{padding:.65rem 0;font-size:1.25rem}
   header nav a,header nav a[aria-current]{background:none}
   .gio dl{grid-template-columns:1fr}
-  .gio dl>div,.gio dl>div:first-child{padding:1rem 0}
-  .gio dl>div+div{border-left:0;border-top:1px solid var(--vien)}
+  .gio dl>div,.gio dl>div:nth-child(n+4){padding:1rem 0;grid-column:auto;border-left:0}
+  .gio dl>div+div{border-top:1px solid var(--vien)}
   .ban-do,.vao,.dai{grid-template-columns:minmax(0,1fr)}
   .ban-do .hinh{margin-inline:calc(var(--le)*-.6)}
   .tin{min-height:0}

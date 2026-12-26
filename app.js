@@ -69,13 +69,13 @@
   var rows = $("[data-gio]");
   if (L && rows.length) {
     var ev = []; for (var h = 0; h < 24; h += L.suKienMoiGio) ev.push(h * 60);
-    var bo = L.boss.map(function (x) { var p = x.split(":"); return p[0] * 60 + +p[1]; });
+    var phut = function (l) { return l.map(function (x) { var p = x.split(":"); return p[0] * 60 + +p[1]; }); };
+    var lich = { "su-kien": [ev, L.suKienPhut], "boss": [phut(L.boss), L.bossPhut], "cong-hub": [phut(L.congHub), L.congHubPhut], "doan-hang": [phut(L.doanHang), L.doanHangPhut] };
     var tick = function () {
       var now = Date.now();
       rows.forEach(function (r) {
         var k = r.dataset.gio, len, s;
-        if (k === "su-kien") { len = L.suKienPhut; s = slots(now, ev, len); }
-        else if (k === "boss") { len = L.bossPhut; s = slots(now, bo, len); }
+        if (lich[k]) { len = lich[k][1]; s = slots(now, lich[k][0], len); }
         else {
           len = L.thuongNhanPhut;
           var t0 = Date.parse(L.thuongNhanTu), step = L.thuongNhanMoiNgay * DAY;
