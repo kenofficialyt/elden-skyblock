@@ -29,7 +29,7 @@
   $("[data-lien-ket]").forEach(function (box) {
     links.forEach(function (k) {
       var a = document.createElement("a");
-      a.href = C.lienKet[k]; a.textContent = k; a.rel = "noopener"; a.target = "_blank";
+      a.href = C.lienKet[k]; a.textContent = (box.dataset.truoc || "") + k; a.rel = "noopener"; a.target = "_blank";
       box.appendChild(a);
     });
     if (links.length) box.hidden = false;

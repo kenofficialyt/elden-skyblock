@@ -217,7 +217,7 @@ h1:not(:has(span)),h1 span{background:linear-gradient(178deg,#fff4d6 18%,#ffd884
 .mo-dau h1{font-size:clamp(3.4rem,min(10.5vw,15.5svh),9rem);line-height:.9;filter:drop-shadow(0 3px 16px rgb(23 17 31/.85))}
 .mo-dau .vach{width:min(30rem,82%);margin:.4rem auto .9rem}
 .mo-dau p{font-size:1.32rem;line-height:1.45;max-width:46ch;margin:0 auto 1.3rem;text-shadow:0 1px 8px var(--dem)}
-.mo-dau .them{margin:.9rem auto 0;font-size:1.12rem}.mo-dau .them a{color:var(--nang)}
+.mo-dau .them{margin:.9rem auto 0;font-size:1.12rem}.mo-dau .them a{color:var(--nang)}.them [data-lien-ket] a{margin-left:1.6rem}
 
 .dau-trang{position:relative;isolation:isolate;overflow:hidden;text-align:center;display:grid;align-items:end;min-height:clamp(24rem,58vh,34rem)}
 .dau-trang::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(23 17 31/.35),rgb(23 17 31/.62) 45%,var(--dem))}

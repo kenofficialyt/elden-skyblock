@@ -12,7 +12,7 @@ window.ELDEN = {
 
   // Link cộng đồng. Mục nào trống sẽ không hiện.
   lienKet: {
-    Discord: "",
+    Discord: "https://discord.gg/QAZDuSDM4r",
     Facebook: "",
     TikTok: "",
     YouTube: ""
