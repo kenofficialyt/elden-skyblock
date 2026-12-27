@@ -8,7 +8,7 @@ window.ELDEN = {
   congBedrock: "19132",
 
   // Link trailer YouTube, ví dụ "https://youtu.be/xxxxxxxxxxx"
-  trailer: "",
+  trailer: "https://www.youtube.com/watch?v=6kXk03qN12Q",
 
   // Link cộng đồng. Mục nào trống sẽ không hiện.
   lienKet: {
